@@ -1,0 +1,45 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<main class="dashboard-container">
+  <header class="dash-header">
+    <div class="dash-header-top">
+      <h2>
+        Welcome, <span class="username">{{ user.name|default('User') }}</span>
+      </h2>
+      <div class="dash-buttons">
+        <a href="/tickets" class="btn-primary" aria-label="Go to Ticket Management">
+          Manage Tickets
+        </a>
+
+        <form method="post" action="/logout" class="logout-form">
+          <button type="submit" class="btn-secondary" aria-label="Logout of your account">
+            Logout
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-grid" aria-label="summary statistics">
+    <div class="stat-card total">
+      <h3>Total Tickets</h3>
+      <p>{{ stats.total }}</p>
+    </div>
+    <div class="stat-card open">
+      <h3>Open</h3>
+      <p>{{ stats.open }}</p>
+    </div>
+    <div class="stat-card in-progress">
+      <h3>In Progress</h3>
+      <p>{{ stats.in_progress }}</p>
+    </div>
+    <div class="stat-card closed">
+      <h3>Closed</h3>
+      <p>{{ stats.closed }}</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

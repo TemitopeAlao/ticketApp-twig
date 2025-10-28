@@ -1,0 +1,22 @@
+<nav class="main-nav">
+  <a href="/" class="logo">🎟️ TicketApp</a>
+
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="/">Homepage</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/tickets">Tickets</a></li>
+
+    {% if user %}
+      <li><span class="username">Hi, {{ user.name|upper }}</span></li>
+      <li>
+        <form method="post" action="/logout">
+          <button type="submit" class="logout-btn">Logout</button>
+        </form>
+      </li>
+    {% else %}
+      <li><a href="/auth/login">Login</a></li>
+    {% endif %}
+  </ul>
+</nav>

@@ -1,0 +1,35 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<main class="signup-container">
+  <div class="signup-card">
+    <h1>Create Account</h1>
+
+    {% if flash %}
+      <div class="inline-error">{{ flash.message }}</div>
+    {% endif %}
+
+    <form action="/auth/signup" method="POST" aria-label="signup form">
+      <label>Name
+        <input type="text" name="name" placeholder="Enter your name" required />
+      </label>
+
+      <label>Email
+        <input type="text" name="email" placeholder="Enter your email" required />
+      </label>
+
+      <label>Password
+        <input type="password" name="password" placeholder="Enter your password" required />
+      </label>
+
+      <button type="submit">Sign Up</button>
+    </form>
+
+    <p class="login-link">
+      Already have an account? <a href="/auth/login">Login</a>
+    </p>
+  </div>
+</main>
+{% endblock %}

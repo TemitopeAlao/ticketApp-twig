@@ -1,0 +1,67 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}Tickets Dashboard{% endblock %}
+
+{% block content %}
+<main class="dashboard-container">
+  <header class="dash-header">
+    <div class="dash-header-top">
+      <h2>
+        Welcome, <span class="username">{{ user.name|default('User') }}</span>
+      </h2>
+      <div class="dash-buttons">
+        <button
+          class="btn-primary"
+          onclick="window.location.href='/tickets/create'"
+          aria-label="Go to Ticket Management"
+        >
+          Manage Tickets
+        </button>
+
+        <form method="post" action="/logout" style="display:inline;">
+          <button type="submit" class="btn-secondary" aria-label="Logout of your account">
+            Logout
+          </button>
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats-grid" aria-label="summary statistics">
+    <div class="stat-card total">
+      <h3>Total Tickets</h3>
+      <p>{{ stats.total|default(0) }}</p>
+    </div>
+    <div class="stat-card open">
+      <h3>Open</h3>
+      <p>{{ stats.open|default(0) }}</p>
+    </div>
+    <div class="stat-card in-progress">
+      <h3>In Progress</h3>
+      <p>{{ stats.in_progress|default(0) }}</p>
+    </div>
+    <div class="stat-card closed">
+      <h3>Closed</h3>
+      <p>{{ stats.closed|default(0) }}</p>
+    </div>
+  </section>
+
+  <section class="tickets-list">
+    {% if tickets is empty %}
+      <p>No tickets yet. Click "Manage Tickets" to create one.</p>
+    {% else %}
+      <ul>
+        {% for ticket in tickets %}
+          <li>
+            <strong>{{ ticket.title }}</strong> - {{ ticket.status|capitalize }}
+            <form method="post" action="/tickets/delete" style="display:inline;">
+              <input type="hidden" name="id" value="{{ ticket.id }}">
+              <button type="submit" class="btn-secondary">Delete</button>
+            </form>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,17 @@
+{
+    "name": "user/ticketapp-twig",
+    "autoload": {
+        "psr-4": {
+            "User\\TicketappTwig\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "TemitopeAlao",
+            "email": "alaotemitope36@gmail.com"
+        }
+    ],
+    "require": {
+        "twig/twig": "^3.0"
+    }
+}

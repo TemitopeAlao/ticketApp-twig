@@ -1,0 +1,40 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}Landing{% endblock %}
+
+{% block content %}
+<main class="landing">
+  <section class="hero">
+    <div class="hero-content">
+      <div class="decorative-circle"></div>
+      <h1>TicketApp</h1>
+      <p>Manage your support tickets faster, smarter, and with ease.</p>
+
+      <div class="hero-buttons">
+  <button onclick="window.location.href='/auth/signup'">Get Started</button>
+  <button class="outline" onclick="window.location.href='/auth/login'">Login</button>
+</div>
+
+    </div>
+
+    <div class="wave-container">
+      <img src="/assets/wave-hero.svg" alt="wave Hero" />
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="feature-card">
+      <h3>Create Tickets</h3>
+      <p>Quickly log issues and track their status in real-time.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Manage Effortlessly</h3>
+      <p>Organize open, in-progress, and resolved tickets easily.</p>
+    </div>
+    <div class="feature-card">
+      <h3>Stay Updated</h3>
+      <p>Receive instant updates on your ticket progress.</p>
+    </div>
+  </section>
+</main>
+{% endblock %}

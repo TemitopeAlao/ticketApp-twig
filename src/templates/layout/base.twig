@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>TicketApp-Twig</title>
+
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico" />
+
+   <link rel="stylesheet" href="/styles/index.css" />
+<link rel="stylesheet" href="/styles/footer.css" />
+<link rel="stylesheet" href="/styles/landing.css" />
+<link rel="stylesheet" href="/styles/signup.css" />
+<link rel="stylesheet" href="/styles/login.css" />
+<link rel="stylesheet" href="/styles/dashboard.css" />
+<link rel="stylesheet" href="/styles/ticket.css" />
+<link rel="stylesheet" href="/styles/header.css" />
+
+  </head>
+  <body>
+    {% if flash %}
+      <div class="toast {{ flash.type }}">
+        {{ flash.message }}
+      </div>
+    {% endif %}
+
+    {% include 'layout/header.twig' %}
+
+    <main class="main-content">
+      {% block content %}{% endblock %}
+    </main>
+
+    {% include 'layout/footer.twig' %}
+
+    <script src="/js/main.js" type="module"></script>
+  </body>
+</html>

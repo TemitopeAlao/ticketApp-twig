@@ -1,0 +1,16 @@
+<h1>Tickets</h1>
+
+<p>Total: {{ stats.total }} | Open: {{ stats.open }} | In Progress: {{ stats.in_progress }} | Closed: {{ stats.closed }}</p>
+
+<a href="/tickets/create">Add Ticket</a>
+
+<ul>
+{% for ticket in tickets %}
+    <li>{{ ticket.id }} - {{ ticket.title }} ({{ ticket.status }}) 
+        <a href="/tickets/edit/{{ ticket.id }}">Edit</a> 
+        <a href="/tickets/delete/{{ ticket.id }}">Delete</a>
+    </li>
+{% else %}
+    <li>No tickets found.</li>
+{% endfor %}
+</ul>

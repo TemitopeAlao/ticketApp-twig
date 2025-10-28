@@ -1,0 +1,30 @@
+{% extends 'layout/base.twig' %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<main class="login-container">
+  <div class="login-card">
+    <h1>Login</h1>
+
+    {% if flash %}
+      <div class="inline-error">{{ flash.message }}</div>
+    {% endif %}
+
+    <form action="/auth/login" method="POST" aria-label="login form">
+      <label>Email
+        <input type="text" name="email" placeholder="Enter your email" required />
+      </label>
+
+      <label>Password
+        <input type="password" name="password" placeholder="Enter your password" required />
+      </label>
+
+      <button type="submit" class="the-login-btn">Login</button>
+    </form>
+
+    <p class="get-started">You don't have an account yet?</p>
+    <a href="/auth/signup">Sign up</a>
+  </div>
+</main>
+{% endblock %}
